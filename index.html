@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<!-- V2 Bold SaaS | GitHub→Vercel | AI Website Factory -->
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Dr. Rohit Awasthi – Best Child Specialist in Kanpur</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --primary:#4A90E2;
+  --accent:#F5A623;
+  --bg:#0a0a0f;
+  --surface:#111118;
+  --text:#f0f0ff;
+  --muted:#8888aa;
+  --border:rgba(255,255,255,0.08);
+  --glow:#4A90E240;
+}
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+a{
+  text-decoration:none;
+  color:var(--text);
+}
+img{
+  max-width:100%;
+  display:block;
+}
+header{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:1000;
+  background:rgba(17,17,24,0.6);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:1rem 2rem;
+}
+.brand{
+  font-weight:900;
+  font-size:1.2rem;
+  letter-spacing:.5px;
+  background:linear-gradient(90deg,var(--primary),var(--accent));
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.nav-links{
+  display:flex;
+  gap:1.5rem;
+  list-style:none;
+}
+.nav-links a{
+  color:var(--muted);
+  font-weight:500;
+  transition:.3s;
+}
+.nav-links a:hover{
+  color:var(--text);
+}
+.hamburger{
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  cursor:pointer;
+}
+.hamburger span{
+  width:25px;
+  height:2px;
+  background:var(--text);
+  border-radius:2px;
+}
+@media(max-width:768px){
+  .hamburger{display:flex;}
+  .nav-links{
+    position:absolute;
+    top:100%;
+    right:0;
+    background:var(--surface);
+    flex-direction:column;
+    padding:1rem 2rem;
+    border-left:1px solid var(--border);
+    transform:translateX(100%);
+    transition:.3s;
+  }
+  .nav-links.open{transform:translateX(0);}
+}
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  padding:0 2rem;
+  position:relative;
+  overflow:hidden;
+}
+.hero .orb{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(80px);
+  opacity:.4;
+}
+.hero .orb:nth-child(1){
+  width:400px;
+  height:400px;
+  background:var(--primary);
+  top:10%;
+  left:10%;
+}
+.hero .orb:nth-child(2){
+  width:300px;
+  height:300px;
+  background:var(--accent);
+  bottom:10%;
+  right:10%;
+}
+.hero-inner{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr .7fr;
+  gap:3rem;
+  align-items:center;
+  z-index:1;
+  position:relative;
+}
+.hero-text h1{
+  font-size:clamp(3rem,6vw,5rem);
+  font-weight:900;
+  line-height:1.1;
+}
+.hero-text h1 span{
+  background:linear-gradient(90deg,var(--primary),var(--accent));
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.hero-text p{
+  margin:1.5rem 0;
+  color:var(--muted);
+  font-size:1.1rem;
+}
+.cta-group{
+  display:flex;
+  gap:1rem;
+  flex-wrap:wrap;
+}
+.btn{
+  padding:.9rem 1.8rem;
+  border-radius:12px;
+  font-weight:700;
+  transition:.3s;
+  display:inline-block;
+}
+.btn-primary{
+  background:var(--primary);
+  box-shadow:0 0 20px var(--glow);
+}
+.btn-primary:hover{
+  background:#5ba0ff;
+  box-shadow:0 0 30px #4A90E260;
+}
+.btn-outline{
+  border:1px solid var(--border);
+  color:var(--muted);
+}
+.btn-outline:hover{
+  background:var(--surface);
+  color:var(--text);
+}
+.hero-img{
+  position:relative;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 0 40px rgba(0,0,0,.4);
+}
+.services{
+  padding:5rem 2rem;
+}
+.services h2{
+  font-size:clamp(2.2rem,4vw,3rem);
+  font-weight:800;
+  text-align:center;
+  margin-bottom:3rem;
+}
+.bento{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:1.2rem;
+  max-width:1200px;
+  margin:auto;
+}
+.bento .card{
+  background:rgba(255,255,255,0.04);
+  backdrop-filter:blur(20px);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:2rem;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  transition:.4s;
+}
+.bento .card:nth-child(1){grid-column:span 6;}
+.bento .card:nth-child(2){grid-column:span 6;}
+.bento .card:nth-child(n+3){grid-column:span 4;}
+@media(max-width:900px){
+  .bento .card{grid-column:span 12!important;}
+}
+.bento .card h3{
+  font-size:1.3rem;
+  margin-bottom:.6rem;
+  font-weight:800;
+}
+.bento .card p{
+  color:var(--muted);
+}
+.about{
+  padding:5rem 2rem;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:3rem;
+  align-items:center;
+  max-width:1200px;
+  margin:auto;
+}
+@media(max-width:768px){
+  .about{grid-template-columns:1fr;}
+}
+.stats{
+  display:flex;
+  gap:2rem;
+  margin-bottom:2rem;
+}
+.stat{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:1.2rem 1.5rem;
+  text-align:center;
+  flex:1;
+}
+.stat .num{
+  font-size:2rem;
+  font-weight:800;
+  color:var(--primary);
+}
+.stat .label{
+  color:var(--muted);
+  font-size:.9rem;
+}
+.about-img{
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 0 40px rgba(0,0,0,.4);
+}
+.testimonials{
+  padding:5rem 2rem;
+  background:var(--surface);
+}
+.testimonials h2{
+  text-align:center;
+  font-size:clamp(2.2rem,4vw,3rem);
+  font-weight:800;
+  margin-bottom:3rem;
+}
+.test-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:2rem;
+  max-width:1200px;
+  margin:auto;
+}
+.test-card{
+  background:rgba(255,255,255,0.04);
+  backdrop-filter:blur(20px);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:2rem;
+}
+.test-card p{
+  color:var(--muted);
+  margin-bottom:1rem;
+}
+.test-card .name{
+  font-weight:700;
+  color:var(--primary);
+}
+.gallery{
+  padding:5rem 2rem;
+}
+.gallery h2{
+  text-align:center;
+  font-size:clamp(2.2rem,4vw,3rem);
+  font-weight:800;
+  margin-bottom:3rem;
+}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:1.2rem;
+  max-width:1200px;
+  margin:auto;
+}
+.gallery-grid img{
+  border-radius:20px;
+  border:1px solid var(--border);
+  transition:.3s;
+}
+.gallery-grid img:hover{
+  transform:scale(1.03);
+  box-shadow:0 0 30px var(--glow);
+}
+.cta-section{
+  padding:5rem 2rem;
+  text-align:center;
+  background:linear-gradient(90deg,var(--primary),var(--accent));
+  color:#0a0a0f;
+}
+.cta-section h2{
+  font-size:clamp(2.5rem,5vw,3.5rem);
+  font-weight:900;
+  margin-bottom:1.5rem;
+}
+.cta-section .btn-primary{
+  background:#fff;
+  color:var(--primary);
+  box-shadow:0 0 30px rgba(255,255,255,.6);
+}
+.cta-section .btn-primary:hover{
+  background:#f5f5ff;
+  box-shadow:0 0 40px rgba(255,255,255,.8);
+}
+.contact{
+  padding:5rem 2rem;
+  max-width:1200px;
+  margin:auto;
+}
+.contact h2{
+  text-align:center;
+  font-size:clamp(2.2rem,4vw,3rem);
+  font-weight:800;
+  margin-bottom:3rem;
+}
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2rem;
+}
+@media(max-width:768px){
+  .contact-grid{grid-template-columns:1fr;}
+}
+.contact-card{
+  background:rgba(255,255,255,0.04);
+  backdrop-filter:blur(20px);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:2rem;
+}
+.contact-card h3{
+  margin-bottom:1rem;
+  font-weight:800;
+}
+.contact-card p{
+  color:var(--muted);
+  margin:.4rem 0;
+}
+.contact-card a{
+  color:var(--primary);
+  font-weight:700;
+}
+footer{
+  padding:3rem 2rem;
+  text-align:center;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:.9rem;
+}
+footer a{
+  color:var(--primary);
+}
+.reveal{
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity .6s ease,transform .6s ease;
+}
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+.cursor-glow{
+  position:fixed;
+  width:600px;
+  height:600px;
+  background:radial-gradient(circle,var(--glow) 0%,transparent 60%);
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  z-index:0;
+}
+@media(max-width:1024px){
+  .cursor-glow{display:none;}
+}
+</style>
+</head>
+<body>
+<div class="cursor-glow"></div>
+<header>
+<nav>
+<div class="brand">Dr. Rohit Awasthi</div>
+<ul class="nav-links" id="navLinks">
+<li><a href="#services">Services</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#testimonials">Testimonials</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+<div class="hamburger" id="hamburger">
+<span></span>
+<span></span>
+<span></span>
+</div>
+</nav>
+</header>
+<section class="hero">
+<div class="orb"></div>
+<div class="orb"></div>
+<div class="hero-inner">
+<div class="hero-text">
+<h1>Best <span>Child Specialist</span> in Kanpur</h1>
+<p>Expert pediatric care with gentle guidance and modern technology. Trusted by thousands of parents for healthier, happier children.</p>
+<div class="cta-group">
+<a class="btn btn-primary" href="https://wa.me/919792727177" target="_blank">Book Appointment</a>
+<a class="btn btn-outline" href="tel:+919792727177">Call Now</a>
+</div>
+</div>
+<div class="hero-img">
+<img alt="Dr. Rohit Awasthi" src="https://images.unsplash.com/photo-1504439468489-c8920d796a29?w=1400&amp;q=85"/>
+</div>
+</div>
+</section>
+<section class="services" id="services">
+<h2>Comprehensive Child Care Services</h2>
+<div class="bento">
+<div class="card">
+<h3>Growth Monitoring</h3>
+<p>Track height, weight, BMI and milestones with growth charts.</p>
+</div>
+<div class="card">
+<h3>Immunization</h3>
+<p>Complete vaccination schedules and catch-up plans for all ages.</p>
+</div>
+<div class="card">
+<h3>Developmental Screening</h3>
+<p>Early detection of cognitive, motor and speech delays.</p>
+</div>
+<div class="card">
+<h3>Nutrition Guidance</h3>
+<p>Personalized diet plans for optimal growth and immunity.</p>
+</div>
+<div class="card">
+<h3>Respiratory Care</h3>
+<p>Asthma, allergy and recurrent cough management.</p>
+</div>
+<div class="card">
+<h3>24x7 Support</h3>
+<p>WhatsApp and phone assistance for urgent queries.</p>
+</div>
+</div>
+</section>
+<section class="about" id="about">
+<div>
+<h2>About Dr. Rohit Awasthi</h2>
+<p>With 10+ years of experience, Dr. Rohit offers evidence-based, compassionate care. His clinic is equipped with modern tools for accurate diagnosis and treatment.</p>
+<div class="stats">
+<div class="stat"><div class="num" data-count="140">0</div><div class="label">Happy Reviews</div></div>
+<div class="stat"><div class="num" data-count="4.7">0</div><div class="label">Average Rating</div></div>
+<div class="stat"><div class="num" data-count="5000">0</div><div class="label">Babies Treated</div></div>
+</div>
+</div>
+<div class="about-img">
+<img alt="Clinic" src="https://images.unsplash.com/photo-1581595219315-a187dd40c322?w=800&amp;q=85"/>
+</div>
+</section>
+<section class="testimonials" id="testimonials">
+<h2>Parents Love Us</h2>
+<div class="test-grid">
+<div class="test-card reveal">
+<p>“Dr. Rohit’s gentle approach made my child feel comfortable. The growth monitoring helped us catch a nutritional issue early.”</p>
+<div class="name">— Anita Sharma</div>
+</div>
+<div class="test-card reveal">
+<p>“Excellent immunization service and clear guidance on feeding. Highly recommend his clinic.”</p>
+<div class="name">— Rohit Verma</div>
+</div>
+<div class="test-card reveal">
+<p>“The developmental screening was thorough, and the follow‑up plan has made a noticeable difference.”</p>
+<div class="name">— Sanjay Patel</div>
+</div>
+</div>
+</section>
+<section class="gallery" id="gallery">
+<h2>Clinic Gallery</h2>
+<div class="gallery-grid">
+<img alt="Clinic interior" class="reveal" src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1200&amp;q=85"/>
+<img alt="Pediatric care" class="reveal" src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&amp;q=85"/>
+<img alt="Baby checkup" class="reveal" src="https://images.unsplash.com/photo-1581595219315-a187dd40c322?w=800&amp;q=85"/>
+</div>
+</section>
+<section class="cta-section">
+<h2>Give Your Child the Best Care</h2>
+<a class="btn btn-primary" href="https://wa.me/919792727177" target="_blank">Book Appointment Now</a>
+</section>
+<section class="contact" id="contact">
+<h2>Contact</h2>
+<div class="contact-grid">
+<div class="contact-card">
+<h3>Address</h3>
+<p>House no.106, 250, P Road, near Jawala Degree College, Gandhi Nagar, Kanpur, Uttar Pradesh 208012, India</p>
+</div>
+<div class="contact-card">
+<h3>Phone &amp; WhatsApp</h3>
+<p>Phone: <a href="tel:+919792727177">+91 97927 27177</a></p>
+<p>WhatsApp: <a href="https://wa.me/919792727177" target="_blank">+91 97927 27177</a></p>
+</div>
+</div>
+</section>
+<footer>
+© 2024 Dr. Rohit Awasthi. Designed by BOLD PREMIUM SAAS | <a href="#top">Back to top</a>
+</footer>
+<script>
+const hamburger=document.getElementById('hamburger');
+const navLinks=document.getElementById('navLinks');
+hamburger.addEventListener('click',()=>navLinks.classList.toggle('open'));
+window.addEventListener('scroll',()=>{
+  document.querySelector('header').style.background=window.scrollY>50?'rgba(17,17,24,0.9)':'rgba(17,17,24,0.6)';
+});
+const revealEls=document.querySelectorAll('.reveal');
+const reveal=()=>{
+  revealEls.forEach(el=>{
+    if(el.getBoundingClientRect().top<window.innerHeight-60){
+      el.classList.add('visible');
+    }
+  });
+};
+window.addEventListener('scroll',reveal);
+reveal();
+const counters=document.querySelectorAll('[data
